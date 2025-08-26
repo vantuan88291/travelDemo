@@ -8,18 +8,20 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { Image } from 'react-native';
 import bell from '../assets/bell.png';
 import newspaper from '../assets/newspaper.png';
-import { Home } from './screens/Home';
+import { Home } from './screens/home/Home';
 import { Profile } from './screens/Profile';
 import { Settings } from './screens/Settings';
 import { Updates } from './screens/Updates';
 import { NotFound } from './screens/NotFound';
+import {DetailTrip} from "./screens/DetailTrip";
+import {TripAction} from "./screens/tripAction/TripAction";
 
 const HomeTabs = createBottomTabNavigator({
   screens: {
     Home: {
       screen: Home,
       options: {
-        title: 'Feed',
+        title: 'Trip list',
         tabBarIcon: ({ color, size }) => (
           <Image
             source={newspaper}
@@ -70,6 +72,18 @@ const RootStack = createNativeStackNavigator({
           user: (value) => `@${value}`,
         },
       },
+    },
+    DetailTrip: {
+      screen: DetailTrip,
+      options: ({ route }: any) => ({
+        title: route.params.item?.title,
+      }),
+    },
+    TripAction: {
+      screen: TripAction,
+      options: ({ route }: any) => ({
+        title: route.params.type ? "Create a trip" : "Update trip",
+      }),
     },
     Settings: {
       screen: Settings,
